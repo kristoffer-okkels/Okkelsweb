@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aha Studio</title>
+  <meta name="description" content="Aha Studio er Stine Skaarup og Kristoffer Okkels. Vi kombinerer indsigt, strategi, proces og forretningsudvikling — til det øjeblik alt falder på plads." />
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --dark: #141414;
+      --mid: #444;
+      --light: #EDEDEA;
+      --accent: #E8B84B;
+      --accent-dim: #F5D988;
+      --radius: 4px;
+      --max: 900px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 247, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 1px 7px;
+      border-radius: 3px;
+      margin-right: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--dark); }
+
+    /* ─── HERO ─── */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 100px 24px 80px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 9vw, 96px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -3px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 .flash {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--mid);
+      max-width: 580px;
+      margin: 32px 0 44px;
+      line-height: 1.5;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .btn-ghost {
+      color: var(--mid);
+      border: 1.5px solid var(--light);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--dark);
+      color: var(--dark);
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--light);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* ─── WHAT ─── */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 20px;
+      max-width: 640px;
+    }
+
+    .section p {
+      color: var(--mid);
+      max-width: 580px;
+      font-size: 17px;
+    }
+
+    /* ─── DARK SECTION ─── */
+    .dark-section {
+      background: var(--dark);
+      color: var(--bg);
+    }
+
+    .dark-section .section-label { color: var(--accent); }
+    .dark-section h2 { color: var(--bg); }
+    .dark-section p { color: #AAA; }
+
+    /* ─── PILLARS ─── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+      margin-top: 48px;
+      background: var(--light);
+      border: 2px solid var(--light);
+    }
+
+    .pillar {
+      background: var(--bg);
+      padding: 32px 28px;
+    }
+
+    .pillar-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .pillar h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .pillar p {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.55;
+      max-width: none;
+    }
+
+    /* ─── HOW ─── */
+    .how-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .how-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      align-items: start;
+    }
+
+    .how-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    .how-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+
+    .how-content h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 6px;
+    }
+
+    .how-content p {
+      font-size: 15px;
+      color: #999;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+
+    /* ─── TEAM ─── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .team-card {
+      border: 1.5px solid var(--light);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .team-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .team-role {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .team-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+
+    .team-card p {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: none;
+    }
+
+    .team-link {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1px;
+      transition: color 0.2s;
+    }
+
+    .team-link:hover { color: var(--accent); }
+
+    /* ─── CONTACT ─── */
+    .contact-box {
+      background: var(--dark);
+      border-radius: var(--radius);
+      padding: 60px 48px;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--bg);
+      max-width: 400px;
+      line-height: 1.2;
+      margin-bottom: 0;
+    }
+
+    .contact-box h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    .contact-link-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--mid);
+      border-top: 1px solid var(--light);
+    }
+
+    footer a { color: inherit; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+
+      .hero { padding: 64px 20px 56px; }
+
+      .team-grid { grid-template-columns: 1fr; }
+
+      .pillars { grid-template-columns: 1fr 1fr; }
+
+      .contact-box { padding: 40px 28px; }
+
+      .section { padding: 60px 20px; }
+    }
+
+    @media (max-width: 420px) {
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><span>Aha</span> Studio</a>
+      <ul class="nav-links">
+        <li><a href="#hvad-vi-goer">Hvad vi gør</a></li>
+        <li><a href="#saadan-arbejder-vi">Sådan arbejder vi</a></li>
+        <li><a href="#os">Os</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-eyebrow">Indsigt · Strategi · Proces · Forretning</span>
+    <h1>Det er <span class="flash">aha</span>-<br>øjeblikket<br>vi jager.</h1>
+    <p class="hero-sub">
+      Det øjeblik en kompleks udfordring pludselig bliver krystalklart. Det er der, vi lever.
+      Vi kombinerer dyb indsigt med skarp strategi og solid forretningsforståelse —
+      til organisationer der tør tænke nyt.
+    </p>
+    <div class="hero-ctas">
+      <a href="#kontakt" class="btn btn-primary">Lad os tale</a>
+      <a href="#hvad-vi-goer" class="btn btn-ghost">Hvad vi egentlig gør</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WHAT WE DO -->
+  <section class="section" id="hvad-vi-goer">
+    <div class="section-label">Vores fire hjørnesten</div>
+    <h2>Vi starter med det rigtige spørgsmål. Ikke det oplagte svar.</h2>
+    <p>
+      De fleste udfordringer ser ens ud på overfladen. Vi er gode til at finde det,
+      der faktisk driver problemet — og derfra bygge noget der holder.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Indsigt</h3>
+        <p>Vi graver der, hvor andre kigger. Brugerforståelse, markedsdynamikker og de mønstre,
+        du ikke ser, fordi du er for tæt på.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Strategi</h3>
+        <p>Retning der holder, også når verden bevæger sig. Vi hjælper dig med at vælge til —
+        og fra — med fornuft i ryggen.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Proces</h3>
+        <p>De bedste idéer dør i dårlig eksekvering. Vi er med fra whiteboard til virkelighed —
+        og holder momentum undervejs.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Forretningsudvikling</h3>
+        <p>Vækst der giver forretningsmæssig mening. Nye markeder, nye modeller, ny energi —
+        bygget på det I allerede er gode til.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- HOW WE WORK -->
+  <section class="dark-section" id="saadan-arbejder-vi">
+    <div class="section">
+      <div class="section-label">Sådan arbejder vi</div>
+      <h2>Tæt på. Direkte. Uden unødigt bureaukrati.</h2>
+      <p>Vi er et lille studio med vilje. Det giver os mulighed for at gå helt tæt på
+      det, der betyder noget.</p>
+
+      <div class="how-list">
+        <div class="how-item">
+          <div class="how-num">→</div>
+          <div class="how-content">
+            <h3>Vi lytter, inden vi taler</h3>
+            <p>Et godt forløb starter med rigtig god forståelse. Vi bruger tid på at forstå
+            jeres virkelighed, inden vi foreslår noget som helst.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-num">→</div>
+          <div class="how-content">
+            <h3>Vi arbejder med jer, ikke for jer</h3>
+            <p>Vi tror på, at de bedste løsninger opstår i samspil. Vi er ikke her for at
+            aflevere en rapport og forsvinde.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-num">→</div>
+          <div class="how-content">
+            <h3>Vi er ærlige, når noget ikke giver mening</h3>
+            <p>God rådgivning kræver ryggrad. Hvis vi ser en bedre vej, siger vi det —
+            også selv om det ikke var det, I spurgte om.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <div class="how-num">→</div>
+          <div class="how-content">
+            <h3>Vi efterlader jer klogere, ikke afhængige</h3>
+            <p>Målet er, at I kan klare jer selv. Vi bygger kapacitet og forståelse ind i
+            alt, vi laver — ikke bare løsninger der kræver os.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" id="os">
+    <div class="section-label">De to bag Aha</div>
+    <h2>To perspektiver. Én retning.</h2>
+    <p>
+      Vi mødte hinanden og indså hurtigt, at vores kompetencer er bedre sammen end hver for sig.
+      Det er den erkendelse, Aha Studio er bygget på.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-role">Strategi & Forretningsudvikling</div>
+        <h3>Kristoffer Okkels</h3>
+        <p>
+          Forretningsudvikler og strategisk rådgiver med erfaring fra komplekse
+          organisationer. Kristoffer finder hurtigt ind til kernen af en udfordring
+          og er god til at koble indsigt med konkret handling.
+        </p>
+        <a href="https://okkels.com" target="_blank" rel="noopener" class="team-link">
+          okkels.com ↗
+        </a>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Indsigt & Proces</div>
+        <h3>Stine Skaarup</h3>
+        <p>
+          Ekspert i brugerindsigt og procesdesign. Stine ved, hvordan man omsætter
+          kompleks viden til klar retning — og holder styr på processen, mens det sker.
+        </p>
+        <a href="https://stineskaarup.com" target="_blank" rel="noopener" class="team-link">
+          stineskaarup.com ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section class="section" id="kontakt">
+    <div class="section-label">Kontakt</div>
+
+    <div class="contact-box">
+      <h2>Har du et <em>aha</em>-øjeblik der venter på dig?</h2>
+      <div class="contact-actions">
+        <a href="mailto:hej@aha.studio" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          hej@aha.studio
+        </a>
+        <a href="https://okkels.com#kontakt" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-icon">K</span>
+          Skriv til Kristoffer
+        </a>
+        <a href="https://stineskaarup.com#kontakt" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-icon">S</span>
+          Skriv til Stine
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Aha Studio &nbsp;·&nbsp; <a href="https://okkels.com">Kristoffer Okkels</a> &amp; <a href="https://stineskaarup.com">Stine Skaarup</a></p>
+  </footer>
+
+</body>
+</html>
